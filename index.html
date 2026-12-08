@@ -1,73 +1,796 @@
-<!DOCTYPE html><html lang="ru" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Подбор пакета — SviataFilms</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Manrope:wght@400;500;700&display=swap">
-<style>
-:root{--bg:#F4EEE3;--cd:#FBF8F1;--sf:#E9E1D2;--tx:#2B2A28;--mu:#7A7468;--ln:#CBBFA6;--rd:#B3322E;--g:block;--l:none;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2B2A28;--cd:#363430;--sf:#363430;--tx:#F4EEE3;--mu:#CBBFA6;--ln:#55514A;--rd:#E0706A;--g:none;--l:block;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#2B2A28;--cd:#363430;--sf:#363430;--tx:#F4EEE3;--mu:#CBBFA6;--ln:#55514A;--rd:#E0706A;--g:none;--l:block;color-scheme:dark}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font:400 15px/1.5 Manrope,system-ui,sans-serif}
-.w{max-width:680px;margin:0 auto;padding:28px 18px 40px}
-.hd{display:flex;align-items:center;gap:16px;margin-bottom:6px}.hd img{width:76px;height:76px}.lg-g{display:var(--g)}.lg-l{display:var(--l)}
-h1,h2,.pn{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700}
-h1{font-size:21px;line-height:1.15;margin:6px 0 0;letter-spacing:.04em}.sub{color:var(--mu);font-size:14px;margin:0 0 6px}
-h2{font-size:21px;margin:30px 0 4px;letter-spacing:.03em}.hint{color:var(--mu);font-size:13px;margin:0 0 10px}
-.rule{height:1px;background:var(--ln);margin:14px 0;position:relative}.rule:after{content:"";position:absolute;left:50%;top:-3px;width:7px;height:7px;background:var(--rd);transform:translateX(-50%) rotate(45deg)}
-.g{display:grid;gap:8px}.o{display:flex;gap:11px;align-items:flex-start;background:var(--cd);border:1px solid var(--ln);border-radius:4px;padding:11px 13px;cursor:pointer}
-.o input{appearance:none;-webkit-appearance:none;margin:3px 0 0;width:18px;height:18px;flex:none;border:1.5px solid var(--ln);background:var(--bg);border-radius:3px;position:relative;cursor:pointer}.o input[type=radio]{border-radius:50%}.o input:checked{background:var(--rd);border-color:var(--rd)}.o input[type=checkbox]:checked:after{content:"";position:absolute;left:5px;top:1px;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}.o input[type=radio]:checked:after{content:"";position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:#fff}.o:has(input:checked){border-color:var(--rd);box-shadow:inset 0 0 0 1px var(--rd)}
-.o b{font-weight:700}.o small{display:block;color:var(--mu);font-size:12.5px}.o em{margin-left:auto;font-style:normal;color:var(--rd);font-weight:700;white-space:nowrap;font-size:13px}
-.n{display:none;margin:-2px 0 0 28px;align-items:center;gap:8px;font-size:13px}.n.on{display:flex}.n input{width:70px;padding:6px;border:1px solid var(--ln);border-radius:4px;background:var(--bg);color:var(--tx);font:inherit}
-.res{margin-top:30px;border:1.5px solid var(--rd);border-radius:4px;padding:18px;background:var(--cd)}
-.lb{font-size:11px;letter-spacing:.2em;color:var(--rd);font-weight:700;text-transform:uppercase}.pn{font-size:30px;margin:2px 0 0;letter-spacing:.04em;text-transform:uppercase}
-.pr{font-size:15px}.pr b{font-size:24px;color:var(--rd)}ul{list-style:none;padding:0;margin:10px 0}li{padding:3px 0 3px 18px;position:relative}li:before{content:"◆";position:absolute;left:0;color:var(--rd);font-size:9px;top:8px}li.p:before{content:"+";font-size:15px;top:2px}
-li span{float:right;color:var(--rd);font-weight:700}.tot{border-top:1px solid var(--ln);padding-top:10px;display:flex;justify-content:space-between;align-items:baseline}.tot b{font-size:26px;color:var(--rd)}
-.nt{font-size:13px;color:var(--mu);margin:10px 0 0}.alt{padding:6px 0;border-bottom:1px solid var(--ln);font-size:14px}.alt>div{display:flex;justify-content:space-between;gap:10px}.alt small{display:block;color:var(--mu);font-size:12px;font-weight:400}.alt.b>div{font-weight:700}
-.f{display:grid;gap:8px;margin:10px 0}.f input,textarea{width:100%;padding:10px;border:1px solid var(--ln);border-radius:4px;background:var(--bg);color:var(--tx);font:inherit}textarea{height:170px;resize:vertical}
-button{background:var(--rd);color:#fff;border:0;border-radius:4px;padding:12px 20px;font:700 14px Manrope,sans-serif;cursor:pointer;width:100%}
-.tg{width:40px;height:40px;margin-left:auto;padding:0;background:transparent;color:var(--tx);border:1px solid var(--ln);border-radius:50%;font-size:18px;line-height:1;align-self:flex-start;flex:none}li.m{opacity:.55}li.m:before{content:"−";font-size:16px;top:1px}.bs{display:grid;gap:8px;margin-top:10px}.bt{display:block;text-align:center;text-decoration:none;background:var(--rd);color:#fff;border-radius:4px;padding:12px 20px;font:700 14px Manrope,sans-serif}.o2{background:transparent!important;color:var(--tx)!important;border:1px solid var(--ln)!important}.bn{font:700 25px "Cormorant Garamond",Georgia,serif;letter-spacing:.16em;line-height:1}.dr{display:flex;gap:8px}.dr input{flex:1;min-width:0}.bt.sm{padding:10px 14px;white-space:nowrap;font-size:13px;width:auto}.sc{display:grid;grid-template-columns:1fr 1fr;gap:8px}.sc .bt{display:flex;align-items:center;justify-content:center;gap:8px}.sc svg{width:19px;height:19px;flex:none}.ft{text-align:center;color:var(--mu);font-size:12px;letter-spacing:.2em;margin-top:30px}
-</style></head><body><div class="w">
-<div class="hd"><div><div class="bn">SVIATA FILMS</div><h1>Подбор пакета</h1><p class="sub">Отметьте, что для вас важно — подскажем подходящий пакет и посчитаем стоимость</p></div><button class="tg" id="tg" aria-label="Сменить тему" title="Сменить тему"></button></div>
-<div class="rule"></div>
-<h2>1. Что снимаем?</h2><div class="g" id="sc"></div>
-<h2>2. Какие видео хотите получить?</h2><p class="hint">Можно несколько. Не уверены — пропустите, подскажем популярный вариант.</p><div class="g" id="vd"></div><p class="nt" id="wn" style="display:none"></p>
-<h2>3. Что ещё важно?</h2><div class="g" id="op"></div>
-<div class="res" id="res"></div>
-<h2>Отправить заявку</h2><p class="hint">Заполните поля, проверьте текст и нажмите «Скопировать текст».</p>
-<div class="f"><input id="nm" placeholder="Ваши имена"><div class="dr"><input id="dt" placeholder="Дата свадьбы"></div><input id="pl" placeholder="Где будет праздник (город или район)"></div>
-<textarea id="sm" readonly></textarea><button id="cp" style="margin-top:10px">Скопировать текст</button><p class="hint" style="margin:16px 0 8px">Или отправьте сразу, по желанию. Telegram откроется с готовым текстом, в Instagram текст копируется — его останется вставить.</p><div class="sc"><a class="bt o2" id="tgl" target="_blank" rel="noopener" href="https://t.me/SviataFilms" aria-label="Telegram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>Telegram</a><a class="bt o2" id="igl" target="_blank" rel="noopener" href="https://www.instagram.com/sviatafilms" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>Instagram</a></div>
-<div class="ft">SVIATA FILMS · 2027</div></div>
-<script>
-const $=s=>document.querySelector(s),B=" BYN",WN="Для формата «прогулка и церемония» есть опции: тизер, клип и рилсы. Материала может не хватить на свадебный фильм или хронику дня — вместо них можно сделать несколько клипов или тизеров.";
-const PK=[{n:"Церемония",p:450,sc:"c",v:["t"],r:0,i:{},l:["Индивидуальная консультация","Прогулка и церемония в ЗАГСе","Тизер","Цветокоррекция и звук"]},
-{n:"Эконом",p:600,sc:"f",v:["t","c"],r:0,i:{},l:["Индивидуальная консультация","Съёмка события полностью","Тизер","Клип","Цветокоррекция и звук"]},
-{n:"Стандарт",p:850,sc:"f",v:["t","c","f"],r:5,i:{},l:["Индивидуальная консультация","Съёмка события полностью","Тизер","Клип","Свадебный фильм","5 рилсов для соцсетей","Цветокоррекция и звук","Исходники"]},
-{n:"Всё включено",p:1500,sc:"f",v:["t","c","f","h"],r:1e9,i:{mc:1,li:1,k4:1,ru:1},l:["Индивидуальная консультация","Съёмка события полностью","Тизер","Клип","Свадебный фильм","Хроника дня","Рилсы без ограничений","Цветокоррекция и звук","Многокамерная съёмка","Световое сопровождение первого танца","Монтаж в 4K","Монтаж вне очереди","Исходники"]}];
-const VD=[["t","Тизер","короткий анонс дня · ~1 мин"],["c","Клип","главные моменты под музыку · ~2,5 мин"],["f","Свадебный фильм","история вашего дня · ~30 мин"],["h","Хроника дня","все основные события · ~2 часа"]];
-const OP=[["mc","Многокамерная съёмка","2–3 ракурса церемонии",100],["li","Световое сопровождение первого танца","2 прожектора",70],["k4","Монтаж в 4K","",50],["lv","Love Story","съёмка пары до свадьбы",150],["ru","Монтаж вне очереди","готово до 1 месяца",200]];
-const row=(t,id,nm,v,h,s,pr)=>`<label class="o"><input type="${t}" name="${nm}" value="${v}"><span><b>${h}</b><small>${s}</small></span>${pr?`<em>+${pr}</em>`:""}</label>`;
-$("#sc").innerHTML=row("radio","","sc","f","Весь день","от церемонии до вечера").replace("<input","<input checked")+row("radio","","sc","c","Только прогулка и церемония в ЗАГСе","короткий формат, без банкета");
-$("#vd").innerHTML=VD.map(x=>row("checkbox","","vd",x[0],x[1],x[2])).join("");
-$("#op").innerHTML=`<label class="o"><input type="checkbox" id="rl"><span><b>Рилсы для соцсетей</b><small>короткие вертикальные ролики</small></span></label><div class="n" id="rn">Сколько:<input type="number" id="rc" min="1" max="30" value="5"></div>`+OP.map(x=>row("checkbox","","op",x[0],x[1],x[2],x[3])).join("");
-function rc(p,n){if(n<=p.r)return 0;return p.r?15*(n-p.r):100+15*Math.max(0,n-5)}
-function calc(){const sc=document.querySelector("[name=sc]:checked").value;let vs=[...document.querySelectorAll("[name=vd]:checked")].map(x=>x.value),auto=!vs.length;
-if(auto)vs=sc=="c"?["t"]:["f"];const os=[...document.querySelectorAll("[name=op]:checked")].map(x=>x.value),n=$("#rl").checked?Math.max(1,+$("#rc").value||5):0;
-$("#rn").classList.toggle("on",$("#rl").checked);$("#wn").textContent=WN;$("#wn").style.display=sc=="c"?"block":"none";
-const cs=PK.map((p,k)=>({p,k})).filter(({p})=>(sc=="c"||p.sc=="f")&&vs.every(v=>p.v.includes(v))).map(({p,k})=>{const ex=[],inc=[],sk=new Set();let t=p.p;if(!auto){p.v.forEach(v=>{if(!vs.includes(v))sk.add(VD.find(x=>x[0]==v)[1])});OP.forEach(o=>{if(p.i[o[0]]&&!os.includes(o[0]))sk.add(o[1])});if(p.r&&!n){sk.add("5 рилсов для соцсетей");sk.add("Рилсы без ограничений")}}
-OP.filter(o=>os.includes(o[0])).forEach(o=>p.i[o[0]]?inc.push(o[1]):(ex.push([o[1],o[3]]),t+=o[3]));
-if(n){const c=rc(p,n);c?(ex.push([p.r&&p.r<1e9?`Дополнительные рилсы, ${n-p.r} шт.`:`Рилсы, ${n} шт.`,c]),t+=c):inc.push(`Рилсы, ${n} шт.`)}
-return{p,k,ex,inc,sk,t}}).sort((a,b)=>a.t-b.t||b.k-a.k),b=cs[0],std=cs.find(c=>c.p.n=="Стандарт");
-let h=`<div class="lb">${auto?"Популярный вариант":"Вам подойдёт"}</div><div class="pn">${b.p.n}</div><div class="pr">от <b>${b.p.p}</b>${B}</div><ul>${b.p.l.map(x=>`<li${b.sk.has(x)?` class="m"`:""}>${x}</li>`).join("")}${b.ex.map(e=>`<li class="p">${e[0]}<span>+${e[1]}${B}</span></li>`).join("")}</ul>`;
-if(b.inc.length)h+=`<p class="nt">Уже входит в пакет: ${b.inc.join(", ").toLowerCase()}.</p>`;
-if(b.sk.size)h+=`<p class="nt">Знаком «−» помечено то, что входит в пакет, но вам не нужно: цена пакета от этого не меняется.</p>`;if(sc=="c"&&(vs.includes("f")||vs.includes("h")))h+=`<p class="nt">${WN}</p>`;h+=`<div class="tot"><span>Примерно</span><b>от ${b.t}${B}</b></div>`;
-if(std&&b.p.n!="Стандарт"&&b.k<2&&std.t-b.t<=300)h+=`<p class="nt"><b>Совет:</b> «Стандарт» выйдет всего на ${std.t-b.t}${B} больше — и добавятся свадебный фильм ~30 мин и 5 рилсов.</p>`;
-h+=`<p class="lb" style="margin-top:16px">Другие варианты</p>`+cs.map((c,i)=>`<div class="alt${i?"":" b"}"><div><span>${c.p.n}</span><span>от ${c.p.p}${B}</span></div>${c.ex.length?`<small>${c.ex.map(e=>`+ ${e[0]} ${e[1]}${B}`).join(" · ")} · всего от ${c.t}${B}</small>`:""}</div>`).join("")+`<div class="alt"><div><span>Индивидуальный вариант</span><span>по договорённости</span></div><small>не нашли подходящий пакет? Вместе подберём опции под ваши запросы</small></div>`;
-$("#res").innerHTML=h;
-const ex=b.ex.map(e=>`${e[0]} (+${e[1]}${B})`);
-$("#sm").value=`Здравствуйте! Хочу заказать свадебную видеосъёмку.\n`+($("#nm").value?`Имена: ${$("#nm").value}\n`:"")+($("#dt").value?`Дата: ${$("#dt").value}\n`:"")+($("#pl").value?`Место: ${$("#pl").value}\n`:"")+`Формат: ${sc=="c"?"прогулка и церемония в ЗАГСе":"весь день"}\nВидео: ${auto?"не выбрано (нужна подсказка)":vs.map(v=>VD.find(x=>x[0]==v)[1]).join(", ")}\nПакет: ${b.p.n} (от ${b.p.p}${B})\n`+(ex.length?`Дополнительно: ${ex.join("; ")}\n`:"")+`Примерная стоимость: от ${b.t}${B}`+(b.sk.size?`\nНе нужно делать (−): ${[...b.sk].join(", ")}`:"")+(sc=="c"&&(vs.includes("f")||vs.includes("h"))?`\nПримечание: ${WN}`:"");
-$("#tgl").href="https://t.me/SviataFilms?text="+encodeURIComponent($("#sm").value)}
-const R=document.documentElement,dk=()=>R.dataset.theme=="dark",lab=()=>$("#tg").textContent=dk()?"☀":"☾";
-try{const t=localStorage.getItem("t");if(t)R.dataset.theme=t}catch(e){}
-$("#tg").onclick=()=>{const t=dk()?"light":"dark";R.dataset.theme=t;try{localStorage.setItem("t",t)}catch(e){}lab()};lab();
-$("#igl").onclick=()=>{const t=$("#sm");t.select();try{navigator.clipboard.writeText(t.value).catch(()=>document.execCommand("copy"))}catch(e){document.execCommand("copy")}};
-document.addEventListener("input",calc);document.addEventListener("change",calc);calc();
-$("#cp").onclick=()=>{const t=$("#sm");t.select();try{navigator.clipboard.writeText(t.value).catch(()=>document.execCommand("copy"))}catch(e){document.execCommand("copy")}$("#cp").textContent="Скопировано ✓";setTimeout(()=>$("#cp").textContent="Скопировать текст",1800)};
-</script></body></html>
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SviataFilms | Свадебное видео в Беларуси</title>
+    <meta name="description" content="SviataFilms — свадебный видеограф: Минск, Молодечно, Воложин, Заславль, Радошковичи, Вилейка, Сморгонь, Мядель, Островец, Ошмяны. Тизер, клип и свадебный фильм в минималистичном стиле.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="SviataFilms | Свадебное видео в Беларуси">
+    <meta property="og:description" content="Свадебное видео в спокойном минималистичном стиле: тизер, клип, свадебный фильм.">
+    <!-- Для превью в соцсетях укажите полный адрес сайта: https://ВАШ-САЙТ/og-image.jpg -->
+    <meta property="og:image" content="og-image.jpg">
+    <link rel="icon" href="favicon.ico">
+    <script>try{var t=localStorage.getItem("t");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;700&family=Manrope:wght@400;700&display=swap" rel="stylesheet">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "LocalBusiness",
+        "name": "SviataFilms",
+        "description": "Свадебная видеосъёмка: тизер, клип, свадебный фильм",
+        "priceRange": "450–1500 BYN",
+        "sameAs": [
+            "https://t.me/SviataFilms",
+            "https://www.instagram.com/sviatafilms",
+            "https://www.tiktok.com/@sviatafilms",
+            "https://www.youtube.com/@SviataFilms"
+        ],
+        "areaServed": [
+            {"@type": "City", "name": "Минск"},
+            {"@type": "City", "name": "Молодечно"},
+            {"@type": "City", "name": "Воложин"},
+            {"@type": "City", "name": "Заславль"},
+            {"@type": "City", "name": "Радошковичи"},
+            {"@type": "City", "name": "Вилейка"},
+            {"@type": "City", "name": "Сморгонь"},
+            {"@type": "City", "name": "Мядель"},
+            {"@type": "City", "name": "Островец"},
+            {"@type": "City", "name": "Ошмяны"}
+        ]
+    }
+    </script>
+
+    <style>
+        :root {
+            --bg: #F4EEE3; --cd: #FBF8F1; --tx: #2B2A28; --mu: #6B665C;
+            --ln: #CBBFA6; --rd: #B3322E; --on: #fff; --ink: #2B2A28;
+            --g: block; --l: none; color-scheme: light;
+            --font-serif: 'Cormorant Garamond', Georgia, serif;
+            --font-sans: 'Manrope', Arial, sans-serif;
+        }
+        :root[data-theme="dark"] {
+            --bg: #2B2A28; --cd: #363430; --tx: #F4EEE3; --mu: #CBBFA6;
+            --ln: #55514A; --rd: #E0706A; --on: #2B2A28;
+            --g: none; --l: block; color-scheme: dark;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+        [hidden] { display: none !important; }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg);
+            color: var(--tx);
+            line-height: 1.6;
+        }
+
+        a:focus-visible, button:focus-visible, summary:focus-visible {
+            outline: 3px solid var(--rd);
+            outline-offset: 3px;
+        }
+
+        .container { width: 90%; max-width: 1100px; margin: 0 auto; }
+
+        /* --- Кнопки --- */
+        .btn {
+            display: inline-block;
+            padding: 13px 30px;
+            border: 1px solid var(--rd);
+            border-radius: 4px;
+            background-color: var(--rd);
+            color: var(--on);
+            font: 700 1rem var(--font-sans);
+            text-decoration: none;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+        .btn:hover { opacity: 0.85; }
+        .btn-outline {
+            background: transparent;
+            color: var(--tx);
+            border-color: var(--tx);
+        }
+        .btn-outline:hover { background: var(--tx); color: var(--bg); opacity: 1; }
+        .btn-small { padding: 8px 18px; font-size: 0.9rem; }
+
+        /* --- Шапка --- */
+        header {
+            background-color: var(--bg);
+            border-bottom: 1px solid var(--ln);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            width: 90%;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 12px 0;
+        }
+        .logo { height: 46px; width: auto; display: block; }
+        nav { display: flex; align-items: center; gap: 24px; }
+        nav a { white-space: nowrap; }
+        nav a:not(.btn) {
+            color: var(--tx);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+        nav a:not(.btn):hover { color: var(--rd); }
+
+        /* --- Hero --- */
+        .hero {
+            position: relative;
+            min-height: 82vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #F4EEE3;
+            background: var(--ink) center / cover no-repeat;
+            overflow: hidden;
+        }
+        .hero video {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .hero::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(43, 42, 40, 0.45);
+        }
+        .hero-text { position: relative; z-index: 1; padding: 60px 0; }
+        .hero h1 {
+            font-family: var(--font-serif);
+            font-size: clamp(2.8rem, 8vw, 5rem);
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 18px;
+        }
+        .hero p {
+            max-width: 560px;
+            margin: 0 auto 32px;
+            font-size: 1.15rem;
+        }
+        .hero-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+        .hero .btn-outline { color: #F4EEE3; border-color: #F4EEE3; }
+        .hero .btn-outline:hover { background: #F4EEE3; color: #2B2A28; }
+
+        /* --- Секции --- */
+        section { padding: 80px 0; }
+        h2 {
+            font-family: var(--font-serif);
+            font-size: 2.6rem;
+            line-height: 1.15;
+            margin-bottom: 36px;
+            text-align: center;
+        }
+        .light { background-color: var(--cd); }
+
+        /* --- Работы --- */
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr));
+            gap: 30px;
+        }
+        .video-wrapper {
+            position: relative;
+            aspect-ratio: 16 / 9;
+            border-radius: 8px;
+            overflow: hidden;
+            background: var(--ink);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+        }
+        .yt {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+            cursor: pointer;
+            background: var(--ink) center / cover no-repeat;
+        }
+        .yt::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 68px;
+            height: 68px;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            background: var(--rd)
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' d='M9 6.5v11l9-5.5z'/%3E%3C/svg%3E") center / 60% no-repeat;
+            transition: transform 0.2s;
+        }
+        .yt:hover::after { transform: translate(-50%, -50%) scale(1.08); }
+        .video-wrapper iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+        .video-item h3 {
+            margin-top: 12px;
+            font: 700 1rem var(--font-sans);
+        }
+        .video-item p { font-size: 0.9rem; color: var(--mu); }
+
+        /* --- Обо мне --- */
+        .about {
+            display: grid;
+            grid-template-columns: minmax(240px, 380px) 1fr;
+            gap: 50px;
+            align-items: center;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .about img {
+            width: 100%;
+            aspect-ratio: 4 / 5;
+            object-fit: cover;
+            border-radius: 6px;
+            display: block;
+            background: var(--ln);
+        }
+        .about.no-photo { grid-template-columns: 1fr; max-width: 680px; }
+        .about.no-photo h2 { text-align: center; }
+        .about.no-photo p { margin-left: auto; margin-right: auto; }
+        .about h2 { text-align: left; margin-bottom: 24px; }
+        .about p { margin-bottom: 16px; font-size: 1.08rem; max-width: 60ch; }
+
+        /* --- Как проходит работа --- */
+        .steps {
+            list-style: none;
+            counter-reset: step;
+            max-width: 720px;
+            margin: 0 auto;
+        }
+        .steps li {
+            counter-increment: step;
+            position: relative;
+            padding: 0 0 26px 62px;
+        }
+        .steps li::before {
+            content: counter(step);
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 42px;
+            height: 42px;
+            border: 1px solid var(--rd);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font: 700 1.3rem var(--font-serif);
+            color: var(--rd);
+        }
+        .steps li::after {
+            content: "";
+            position: absolute;
+            left: 21px;
+            top: 48px;
+            bottom: 6px;
+            width: 1px;
+            background: var(--ln);
+        }
+        .steps li:last-child { padding-bottom: 0; }
+        .steps li:last-child::after { display: none; }
+        .steps strong { display: block; }
+
+        /* --- Отзывы --- */
+        .reviews {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+        .review {
+            padding: 26px;
+            border: 1px solid var(--ln);
+            border-radius: 6px;
+            background: var(--bg);
+        }
+        .review p { margin-bottom: 14px; }
+        .review cite { font-style: normal; font-weight: 700; font-size: 0.95rem; }
+
+        /* --- Цены --- */
+        .packages {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+        .package {
+            position: relative;
+            padding: 34px 22px 26px;
+            border: 4px double var(--rd);
+            background: var(--cd);
+            text-align: center;
+        }
+        .package h3 { font: 700 1.7rem var(--font-serif); margin-bottom: 6px; }
+        .package .price { font-weight: 700; color: var(--rd); margin-bottom: 14px; }
+        .package p { font-size: 0.95rem; }
+        .badge {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 3px 14px;
+            background: var(--rd);
+            color: var(--on);
+            font: 700 0.8rem var(--font-sans);
+            white-space: nowrap;
+        }
+        .pricing-more { text-align: center; }
+        .pricing-more p { margin-bottom: 18px; }
+
+        /* --- FAQ --- */
+        .faq { max-width: 760px; margin: 0 auto; }
+        details { border-bottom: 1px solid var(--ln); }
+        summary {
+            padding: 18px 30px 18px 0;
+            font-weight: 700;
+            cursor: pointer;
+            list-style: none;
+            position: relative;
+        }
+        summary::-webkit-details-marker { display: none; }
+        summary::after {
+            content: "+";
+            position: absolute;
+            right: 4px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.5rem;
+            color: var(--rd);
+        }
+        details[open] summary::after { content: "−"; }
+        details p { padding: 0 0 18px; }
+
+        /* --- Контакты --- */
+        .contact { text-align: center; }
+        .contact p { max-width: 560px; margin: 0 auto 28px; }
+        .contact-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+        .cf { max-width: 560px; margin: 0 auto 36px; text-align: left; scroll-margin-top: 90px; }
+        .cf label { display: block; margin-bottom: 18px; font-weight: 700; font-size: 0.95rem; }
+        .cf input, .cf textarea {
+            display: block; width: 100%; margin-top: 6px; padding: 12px 14px;
+            border: 1px solid var(--ln); border-radius: 4px;
+            background: var(--cd); color: var(--tx);
+            font: 400 1rem var(--font-sans);
+        }
+        .cf textarea { min-height: 120px; resize: vertical; }
+        .cf input::placeholder, .cf textarea::placeholder { color: var(--mu); opacity: 1; }
+        .cf input:focus-visible, .cf textarea:focus-visible { outline: 3px solid var(--rd); outline-offset: 2px; }
+        .cf-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+        .cf-actions .btn { flex: 1 1 140px; text-align: center; background: var(--cd); color: var(--tx); border-color: var(--ln); }
+        .cf-actions .btn:hover { background: var(--cd); color: var(--tx); border-color: var(--tx); opacity: 1; }
+        .cf-note { margin: 14px 0 0; min-height: 1.5em; font-size: 0.9rem; color: var(--mu); }
+
+        /* --- Футер --- */
+        footer {
+            background: var(--ink);
+            color: #CBBFA6;
+            padding: 28px 0;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+        footer a { color: #CBBFA6; margin: 0 10px; }
+        footer a:hover { color: #FBF8F1; }
+
+        /* --- Адаптив --- */
+        @media (max-width: 768px) {
+            .header-content { flex-direction: column; gap: 10px; }
+            nav { flex-wrap: wrap; justify-content: center; gap: 6px 16px; }
+            .hero { min-height: 70vh; }
+            h2 { font-size: 2.1rem; }
+            section { padding: 56px 0; }
+            .about { grid-template-columns: 1fr; gap: 28px; }
+            .about h2 { text-align: center; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            .btn, .yt::after { transition: none; }
+        }
+    
+        .lg-g { display: var(--g); } .lg-l { display: var(--l); }
+        .lockup { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--tx); }
+        .lockup img { height: 44px; width: auto; }
+        .lockup span { font: 700 1.35rem var(--font-serif); letter-spacing: 0.16em; line-height: 1; }
+        .tg { width: 38px; height: 38px; border: 1px solid var(--ln); border-radius: 50%; background: transparent; color: var(--tx); font-size: 1.1rem; line-height: 1; cursor: pointer; }
+        main > section + section { position: relative; border-top: 1px solid var(--ln); }
+        main > section + section::before { content: ""; position: absolute; top: -4px; left: 50%; width: 7px; height: 7px; background: var(--rd); transform: translateX(-50%) rotate(45deg); }
+        footer { border-top: 1px solid var(--ln); }
+        .season { text-align: center; margin: -22px 0 30px; color: var(--mu); }
+        .steps-note { max-width: 720px; margin: 30px auto 0; text-align: center; color: var(--mu); }
+        .price-strip { border: 1px solid var(--ln); padding: 24px; text-align: center; }
+        .price-strip p { margin-bottom: 16px; }
+    
+        .lockup { font: 700 1.6rem var(--font-serif); letter-spacing: 0.16em; line-height: 1; text-align: center; justify-content: center; padding-left: 0.16em; }
+        .hero .lead { font: 700 clamp(1.5rem, 3.6vw, 2.2rem) var(--font-serif); line-height: 1.2; margin-bottom: 10px; }
+        .hero .kinds { font-size: 1rem; opacity: 0.9; }
+    
+        .vctl { position: absolute; right: 16px; bottom: 16px; z-index: 2; width: 40px; height: 40px; border: 1px solid #F4EEE3; border-radius: 50%; background: rgba(43, 42, 40, 0.5); color: #F4EEE3; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+        .vctl:hover { background: rgba(43, 42, 40, 0.8); }
+        .dlist { list-style: none; padding: 0 0 8px; }
+        .dlist li { position: relative; padding: 0 0 14px 24px; }
+        .dlist li::before { content: ""; position: absolute; left: 4px; top: 0.62em; width: 7px; height: 7px; background: var(--rd); transform: rotate(45deg); }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-content">
+            <a href="#top" class="lockup" aria-label="SviataFilms, наверх">SVIATA FILMS</a>
+            <nav>
+                <a href="#portfolio">Портфолио</a>
+                <a href="#about-me">Обо мне</a>
+                <a href="#pricing">Стоимость</a>
+                <a href="#faq" title="Частые вопросы">FAQ</a>
+                <a href="#contact">Контакты</a>
+                <a href="#contact-form" class="btn btn-small">Связаться</a>
+                <button class="tg" id="tg" type="button" aria-label="Сменить тему" title="Сменить тему"></button>
+            </nav>
+        </div>
+    </header>
+
+    <main id="top">
+        <!-- Hero -->
+        <section class="hero" style="background-image: url('hero-poster.jpg');">
+            <video id="hero-video" muted loop playsinline poster="hero-poster.jpg" aria-hidden="true"></video>
+            <button class="vctl" id="vctl" type="button" aria-label="Воспроизвести видео"></button>
+            <div class="container hero-text">
+                <h1>SviataFilms</h1>
+                <p class="lead">Свадебные фильмы и видео памятных событий</p>
+                <p class="kinds">Ваш праздник — наша история</p>
+                <div class="hero-actions">
+                    <a href="#contact-form" class="btn">Связаться</a>
+                    <a href="#portfolio" class="btn btn-outline">Смотреть портфолио</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Работы -->
+        <section id="portfolio">
+            <div class="container">
+                <h2>Портфолио</h2>
+
+                <!-- ВИДЕО С YOUTUBE: в data-id вставляется ID ролика (в ссылке youtube.com/watch?v=ЭТОТ_ID или youtu.be/ЭТОТ_ID).
+                     Карточки, где остался ID_2 / ID_3 / ID_4, на странице не показываются.
+                     Порядок можно менять. Карточки одного размера: две в ряд, на узком экране друг под другом -->
+                <div class="video-grid">
+                    <div class="video-item">
+                        <div class="video-wrapper">
+                            <button class="yt" data-id="rVejhEQkm3w" aria-label="Смотреть: тизер, свадьба 1"></button>
+                        </div>
+                    </div>
+                    <!-- ВСТАВЬТЕ ID: клип свадьбы 1 (вместо ID_2), тизер свадьбы 2 (ID_3), клип свадьбы 2 (ID_4) -->
+                    <div class="video-item">
+                        <div class="video-wrapper">
+                            <button class="yt" data-id="ID_2" aria-label="Смотреть: клип, свадьба 1"></button>
+                        </div>
+                    </div>
+                    <div class="video-item">
+                        <div class="video-wrapper">
+                            <button class="yt" data-id="nJwvVjHmqw8" aria-label="Смотреть: тизер, свадьба 2"></button>
+                        </div>
+                    </div>
+                    <div class="video-item">
+                        <div class="video-wrapper">
+                            <button class="yt" data-id="ID_4" aria-label="Смотреть: клип, свадьба 2"></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Обо мне -->
+        <section id="about-me" class="light">
+            <div class="container">
+                <div class="about">
+                    <img src="about.jpg" alt="Видеограф SviataFilms" onerror="this.closest('.about').classList.add('no-photo');this.remove();">
+                    <div>
+                        <h2>Обо мне</h2>
+                        <p>Свадьба длится один день, а вспоминать её хочется годами. Я снимаю так, чтобы вы могли не только увидеть этот день, но и услышать его. В фильме останутся смех друзей, слова клятв, голоса близких и музыка вашего танца.</p>
+                        <p>Я начал с семейных праздников в родном городе. Тогда понял, что меня привлекают не красивые кадры, а настоящие эмоции, которые невозможно повторить. С тех пор несколько лет снимаю свадьбы.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Как проходит работа -->
+        <section id="process">
+            <div class="container">
+                <h2>Как проходит работа</h2>
+                <ol class="steps">
+                    <li><strong>Знакомство</strong>Вы рассказываете о себе и о празднике, мы обсуждаем, каким вы видите результат.</li>
+                    <li><strong>Консультация</strong>Подбираем формат съёмки, состав видео и допуслуги. Обсуждаем пожелания и особенности вашего дня.</li>
+                    <li><strong>Ваш день</strong>Снимаю ненавязчиво, чтобы вы наслаждались праздником. Не пропускаю важные моменты и записываю живой звук.</li>
+                    <li><strong>Монтаж</strong>Отбираю материал, обрабатываю картинку и звук, подбираю музыку, собираю историю дня.</li>
+                    <li><strong>Готовый фильм</strong>Вы получаете готовые видео, к которым захочется вернуться через годы.</li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- Отзывы -->
+        <section id="reviews" class="light">
+            <div class="container">
+                <h2>Отзывы</h2>
+                <div class="reviews">
+                    <blockquote class="review">
+                        <p>«Всё очень красиво, аж вспомнила снова тот день. Звук очень трогает, ты молодец, что наложил живой 🥰»</p>
+                        <cite>Лера</cite>
+                    </blockquote>
+                    <blockquote class="review">
+                        <p>«Вспомнили атмосферу ✨ Спасибо 😍»</p>
+                        <cite>Ангелина</cite>
+                    </blockquote>
+                    <blockquote class="review">
+                        <p>«Это лучшее, что я видела, очень ждём полный материал. Спасибо вам за такую красоту ✨ Улыбка с лица не спадает»</p>
+                        <cite>Валерия</cite>
+                    </blockquote>
+                    <blockquote class="review">
+                        <p>«Всё замечательно. Спасибо. Получили огромное удовольствие»</p>
+                        <cite>Ирина</cite>
+                    </blockquote>
+                </div>
+            </div>
+        </section>
+
+        <!-- Пакеты -->
+        <section id="pricing">
+            <div class="container">
+                <h2>Стоимость</h2>
+                <p class="season">Пакеты на сезон 2027</p>
+                <div class="packages">
+                    <div class="package">
+                        <h3>Церемония</h3>
+                        <div class="price">от 450 BYN</div>
+                        <p>Главные моменты официальной части и прогулка.</p>
+                    </div>
+                    <div class="package">
+                        <h3>Эконом</h3>
+                        <div class="price">от 600 BYN</div>
+                        <p>Съёмка всего свадебного дня и два основных ролика.</p>
+                    </div>
+                    <div class="package">
+                        <span class="badge">Популярный вариант</span>
+                        <h3>Стандарт</h3>
+                        <div class="price">от 850 BYN</div>
+                        <p>Короткая история дня, полноценный свадебный фильм и ролики для соцсетей.</p>
+                    </div>
+                    <div class="package">
+                        <h3>Всё включено</h3>
+                        <div class="price">от 1500 BYN</div>
+                        <p>Расширенный набор видео, неограниченное число рилсов и приоритетный монтаж: всё готово за месяц.</p>
+                    </div>
+                </div>
+                <div class="price-strip">
+                    <p>Не нашли подходящее? Подберём индивидуальный вариант.</p>
+                    <a href="pricing.html" class="btn">Подобрать пакет</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section id="faq" class="light">
+            <div class="container">
+                <h2>Частые вопросы</h2>
+                <div class="faq">
+                    <details>
+                        <summary>Как забронировать дату?</summary>
+                        <p>Напишите мне: расскажите о свадьбе и укажите дату. Обсудим пожелания, формат съёмки и условия бронирования.</p>
+                    </details>
+                    <details>
+                        <summary>Где вы снимаете?</summary>
+                        <p>Снимаю на разных площадках, от городских до загородных усадеб. Выезд и его условия обсуждаем индивидуально.</p>
+                    </details>
+                    <details>
+                        <summary>Когда будут готовы видео?</summary>
+                        <p>Сроки зависят от состава материалов и загрузки. Тизер готов на следующей неделе, клип за месяц, фильм за два. В пакете «Всё включено» монтаж приоритетный: всё готово за месяц.</p>
+                    </details>
+                    <details>
+                        <summary>Чем отличаются тизер, клип и свадебный фильм?</summary>
+                        <ul class="dlist">
+                            <li>Тизер (1 минута): эмоциональный анонс главных моментов.</li>
+                            <li>Клип (2,5 минуты): цельная история под подобранную музыку, с самыми важными словами дня.</li>
+                            <li>Свадебный фильм (до 30 минут): подробная история дня с большим числом событий, деталей и эмоций, которые не вошли в клип.</li>
+                            <li>Хроника дня (несколько часов): весь день по порядку, с разговорами и поздравлениями. Формат для семейного просмотра через годы.</li>
+                        </ul>
+                    </details>
+                    <details>
+                        <summary>Что такое рилсы?</summary>
+                        <p>Короткие видео на 10–30 секунд, снятые отдельно по небольшим сценариям. Их можно выложить в соцсети уже на следующей неделе. Это не нарезка из фильма, а самостоятельные минисюжеты.</p>
+                    </details>
+					<details>
+                        <summary>Можно ли получить исходные видео?</summary>
+                        <p>Да, есть такая возможность. Вы получаете все материалы, оставшиеся после технической сортировки: записи с камер и микрофонов (включая неудачные дубли). Они передаются без монтажа, склеивания и цветокоррекции, в том виде, в котором были сняты на камеру.</p>
+                    </details>
+                    <details>
+                        <summary>Что, если испортится погода?</summary>
+                        <p>Заранее обсудим запасные варианты: крытые локации или другое время для прогулки.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- Контакты -->
+        <section id="contact" class="contact">
+            <div class="container">
+                <h2>Свяжитесь со мной</h2>
+                <p>Расскажите о свадьбе, дате и пожеланиях к видео. Обсудим детали и подберём формат съёмки.</p>
+                <form class="cf" id="contact-form" novalidate>
+                    <label>Имя
+                        <input type="text" name="name" autocomplete="name" required>
+                    </label>
+                    <label>Как с вами связаться
+                        <input type="text" name="contact" placeholder="@ник в Telegram или Instagram, email или телефон" required>
+                    </label>
+                    <label>Сообщение (необязательно)
+                        <textarea name="message" placeholder="Можно указать примерную дату свадьбы или задать любой вопрос"></textarea>
+                    </label>
+                    <div class="cf-actions">
+                        <button type="button" class="btn btn-outline" data-send="ig">Instagram</button>
+                        <button type="button" class="btn btn-outline" data-send="tg">Telegram</button>
+                        <button type="button" class="btn btn-outline" data-send="mail">Email</button>
+                    </div>
+                    <p class="cf-note" id="cf-note" role="status" aria-live="polite"></p>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>SVIATA FILMS · сезон 2027<br>
+				<a href="https://www.youtube.com/@SviataFilms" target="_blank" rel="noopener">YouTube</a>
+                <a href="https://www.instagram.com/sviatafilms" target="_blank" rel="noopener">Instagram</a>
+                <a href="https://www.tiktok.com/@sviatafilms" target="_blank" rel="noopener">TikTok</a>
+				<a href="https://t.me/SviataFilms" target="_blank" rel="noopener">Telegram</a>
+                
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Фоновое видео. Источники добавляются скриптом: на телефоне лёгкая версия, браузер берёт
+        // первый формат, который умеет (webm, иначе mp4), остальное не скачивает.
+        // При «уменьшении движения» и экономии трафика видео не стартует само: есть кнопка запуска.
+        (function () {
+            var v = document.getElementById('hero-video'), b = document.getElementById('vctl');
+            if (!v || !b) return;
+            var PLAY = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l11-6.5z"/></svg>';
+            var PAUSE = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>';
+            var loaded = false;
+            function label() {
+                var on = !v.paused;
+                b.innerHTML = on ? PAUSE : PLAY;
+                b.setAttribute('aria-label', on ? 'Поставить видео на паузу' : 'Воспроизвести видео');
+            }
+            function load() {
+                if (loaded) return;
+                loaded = true;
+                var base = window.matchMedia('(max-width: 768px)').matches ? 'hero-mobile' : 'hero';
+                [['webm', 'video/webm; codecs="vp9"'], ['mp4', 'video/mp4']].forEach(function (f) {
+                    var src = document.createElement('source');
+                    src.src = base + '.' + f[0];
+                    src.type = f[1];
+                    v.appendChild(src);
+                });
+                v.load();
+            }
+            v.addEventListener('play', label);
+            v.addEventListener('pause', label);
+            b.addEventListener('click', function () {
+                load();
+                if (v.paused) { v.play().catch(label); } else { v.pause(); }
+            });
+            var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+                       (navigator.connection && navigator.connection.saveData);
+            if (!calm) { load(); v.play().catch(label); }
+            label();
+        })();
+
+        // Переключатель темы (выбор общий с pricing.html)
+        (function () {
+            var R = document.documentElement, b = document.getElementById('tg');
+            function lab() { b.textContent = R.dataset.theme === 'dark' ? '☀' : '☾'; }
+            b.onclick = function () {
+                var t = R.dataset.theme === 'dark' ? 'light' : 'dark';
+                R.dataset.theme = t;
+                try { localStorage.setItem('t', t); } catch (e) {}
+                lab();
+            };
+            lab();
+        })();
+
+        // YouTube по клику: до нажатия грузится только превью.
+        // Карточки с незаполненным ID (ID_2, ID_3...) скрываются автоматически.
+        document.querySelectorAll('.yt').forEach(function (btn) {
+            var id = btn.dataset.id;
+            var item = btn.closest('.video-item');
+            if (!id || id.indexOf('ID_') === 0) {
+                item.hidden = true;
+                return;
+            }
+            var hi = 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg';
+            var max = 'https://i.ytimg.com/vi/' + id + '/maxresdefault.jpg';
+            var im = new Image();
+            im.onload = function () { btn.style.backgroundImage = 'url(' + (im.naturalWidth > 120 ? max : hi) + ')'; };
+            im.onerror = function () { btn.style.backgroundImage = 'url(' + hi + ')'; };
+            im.src = max;
+            btn.addEventListener('click', function () {
+                var wrapper = btn.parentElement;
+                var frame = document.createElement('iframe');
+                frame.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
+                frame.title = btn.getAttribute('aria-label');
+                frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+                frame.allowFullscreen = true;
+                wrapper.replaceChildren(frame);
+            });
+        });
+    </script>
+
+    <script>
+        // Форма связи: данные копируются в буфер обмена и открывается выбранный канал.
+        (function () {
+            var f = document.getElementById('contact-form'), note = document.getElementById('cf-note');
+            if (!f) return;
+            var EMAIL = 'sviatafilms@gmail.com';
+            function copy(t) {
+                try {
+                    if (navigator.clipboard && navigator.clipboard.writeText) {
+                        return navigator.clipboard.writeText(t).then(function () { return true; }, function () { return legacy(t); });
+                    }
+                } catch (e) {}
+                return Promise.resolve(legacy(t));
+            }
+            function legacy(t) {
+                try {
+                    var a = document.createElement('textarea');
+                    a.value = t; a.setAttribute('readonly', ''); a.style.position = 'fixed'; a.style.opacity = '0';
+                    document.body.appendChild(a); a.select();
+                    var ok = document.execCommand('copy');
+                    document.body.removeChild(a);
+                    return ok;
+                } catch (e) { return false; }
+            }
+            f.addEventListener('click', function (e) {
+                var b = e.target.closest('[data-send]');
+                if (!b) return;
+                var kind = b.getAttribute('data-send');
+                // Имя и контакт обязательны только для письма: в мессенджерах человек пишет в профиль сам.
+                if (kind === 'mail' && !f.reportValidity()) return;
+                var name = f.elements.name.value.trim(), contact = f.elements.contact.value.trim(), msg = f.elements.message.value.trim();
+                var text = '';
+                if (name || contact || msg) {
+                    text = 'Здравствуйте!' + (name ? ' Меня зовут ' + name + '.' : '') + (contact ? ' Связаться со мной можно так: ' + contact + '.' : '') + (msg ? '\n\n' + msg : '');
+                }
+                var copied = text ? copy(text) : Promise.resolve(null);
+                if (kind === 'mail') {
+                    location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Заявка с сайта SviataFilms') + '&body=' + encodeURIComponent(text);
+                } else if (kind === 'tg') {
+                    window.open('https://t.me/SviataFilms' + (text ? '?text=' + encodeURIComponent(text) : ''), '_blank', 'noopener');
+                } else {
+                    window.open('https://ig.me/m/sviatafilms', '_blank', 'noopener');
+                }
+                copied.then(function (ok) {
+                    note.textContent = ok === null ? ''
+                        : ok ? 'Текст скопирован. Если в чате или письме поле пустое, просто вставьте его.'
+                        : 'Не удалось скопировать текст. Выделите его вручную и отправьте.';
+                });
+            });
+        })();
+    </script>
+</body>
+</html>
